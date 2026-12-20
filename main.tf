@@ -160,3 +160,21 @@ resource "azurerm_subscription_policy_assignment" "allowed_vm_sizes" {
     }
   })
 }
+
+data "azurerm_resource_group" "tfstate" {
+  name = "rg-tfstate"
+}
+
+resource "azurerm_management_lock" "tfstate" {
+  name       = "lock-no-delete"
+  scope      = data.azurerm_resource_group.tfstate.id
+  lock_level = "CanNotDelete"
+  notes      = "Holds Terraform state. Never delete."
+}
+
+resource "azurerm_management_lock" "finops" {
+  name       = "lock-no-delete"
+  scope      = azurerm_resource_group.finops.id
+  lock_level = "CanNotDelete"
+  notes      = "Holds the FinOps alerts and automation. Never delete."
+}
