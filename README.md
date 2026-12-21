@@ -16,6 +16,9 @@ removes temporary resources on a schedule or when a budget is exceeded.
   and `expiry` tags. Expensive resource types (VPN/ExpressRoute gateways,
   dedicated hosts, firewalls) and large VM sizes are denied.
 - **Delete locks:** the state and FinOps resource groups cannot be deleted.
+- **Two layers of protection:** groups tagged `ephemeral=false` are ignored by
+  the automation, and the delete locks block deletion even if a tag is wrong
+  or the automation misbehaves.
 - **Expiry reaper:** a daily Logic App finds resource groups tagged
   `ephemeral=true` whose `expiry` date has passed, and deletes them.
 - **Kill switch:** an action group triggers a Logic App that deletes
