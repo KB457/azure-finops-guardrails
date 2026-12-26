@@ -65,12 +65,7 @@ removes temporary resources on a schedule or when a budget is exceeded.
 - Cost data lags by hours, so budget alerts are not instant.
 - Policy enforces that tags exist, not that their values make sense.
 - The Logic Apps were built in the portal and are not yet in Terraform.
-- The kill switch is tested through the action group test feature and is not
-  yet attached to the live budget. Its delete rights were scoped to a test
-  group for safety.
-- A VM quota of zero for some families acts as an extra natural cost guard.
-- The Defender default initiative (ASC Default) shows as non-compliant in the
-  policy dashboard. It is Microsoft's own initiative and not part of this setup.
+- The kill switch is tested through the action group test feature and is not yet attached to the live budget. Its delete rights were scoped to a test group.
 
 ## Runbook
 See `docs/runbook.md`.
