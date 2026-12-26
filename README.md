@@ -33,6 +33,11 @@ removes temporary resources on a schedule or when a budget is exceeded.
 | expiry | YYYY-MM-DD or none | date after which an ephemeral group is deleted |
 
 ## Architecture
+
+![Architecture diagram](docs/architecture.png)
+
+Terraform builds the guardrails. A budget alert triggers the kill switch, and a daily reaper deletes expired resource groups.
+
 - Terraform with remote state in Azure Blob Storage (own resource group,
   locked against deletion).
 - Terraform manages: resource group, action group, subscription budget,
